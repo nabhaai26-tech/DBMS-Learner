@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DBMS Quick Learner</title>
+<meta name="claude:search" content="DBMS Quick Learner: a light-mode animated study tool for DBMS Unit I with a unit folder sidebar, a database / query engine / mini app window stage, and an English or Telugu-in-English-letters story panel. Covers file system vs DBMS, ER model and Oracle SQL programs.">
+<style>
+:root{--bg:#F7F7F5;--card:#fff;--line:#E5E7EB;--ink:#1F2937;--mut:#6B7280;--co:#E85D3F;--coS:#FDEDE9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+svg{width:1em;height:1em;vertical-align:-.12em}
+header{height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:12px;flex:none}
+.logo{width:40px;height:40px;border-radius:10px;display:block;flex:none}
+header h1{font-size:18px;margin:0;font-weight:800}
+.sp{flex:1}
+.lang{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 3px 3px 10px;background:var(--card);cursor:pointer;font:600 13px inherit;font-family:inherit;color:var(--ink)}
+.lang span{padding:3px 10px;border-radius:999px}.lang span.on{background:var(--co);color:#fff}
+.cr{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 6px;border-radius:8px}
+.cr:hover{color:var(--co);background:var(--coS)}
+@media(max-width:700px){.cr b{display:none}header h1{font-size:15px}}
+.crumb{height:44px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14px;color:var(--mut);flex:none}
+.crumb button{border:1px solid var(--line);background:var(--card);border-radius:8px;width:32px;height:30px;cursor:pointer;color:var(--ink);font-size:16px}
+.crumb b{color:var(--ink)}
+.wrap{flex:1;display:flex;min-height:0;position:relative}
+aside{width:290px;background:var(--card);border-right:1px solid var(--line);overflow:auto;padding:10px;flex:none;transition:margin .2s}
+aside.hide{margin-left:-290px}
+.fold>button{width:100%;display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px;border-radius:8px;font:800 14px inherit;font-family:inherit;color:#111827;cursor:pointer}
+.fold>button:hover{background:var(--bg)}
+.fold>button:disabled{color:#111827;cursor:not-allowed}
+.fold small{margin-left:auto;font-weight:500;color:var(--mut)}
+.fold .ch{transition:transform .15s}.fold.open .ch{transform:rotate(90deg)}
+.fold .kids{display:none;padding:0 0 6px 14px}.fold.open .kids{display:block}
+.kids h4{margin:8px 8px 2px;font-size:12px;color:var(--mut);font-weight:600}
+.kids button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:8px;font:400 13px inherit;font-family:inherit;color:#8B95A3;cursor:pointer}
+.kids button:hover{background:var(--bg);color:var(--ink)}
+.kids button[aria-current=true]{background:var(--co);color:#fff;font-weight:600}
+@media(max-width:900px){aside{position:absolute;z-index:5;top:0;bottom:0;box-shadow:4px 0 20px #0002}}
+main{flex:1;min-width:0;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0}
+@media(max-width:1150px){main{grid-template-columns:1fr}}
+.canvas{background-color:var(--bg);background-image:radial-gradient(#D1D5DB 1px,transparent 1px);background-size:20px 20px;padding:14px;min-width:0}
+.tb{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.tb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.tb #play{background:var(--co);border-color:var(--co);color:#fff}
+.tb span{margin-left:auto;font-size:13px;color:var(--mut)}
+.panels{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px}
+@media(max-width:1000px){.panels{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;min-height:300px;position:relative}
+.c h3{margin:0 0 10px;font-size:12px;letter-spacing:.04em;color:var(--mut);display:flex;gap:6px;align-items:center;font-weight:700}
+.c h3 svg{color:var(--co);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+td{padding:4px 6px;border-bottom:1px solid #F3F4F6;font-family:ui-monospace,Menlo,Consolas,monospace}
+tr.hot td{background:var(--coS)}
+.pl{display:inline-block;border-radius:999px;padding:4px 11px;font:600 12px ui-monospace,Menlo,monospace;margin:0 6px 8px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.p1{background:#EEF2FF;color:#3B4BA6}.p2{background:var(--coS);color:var(--co)}.p3{background:#FEF6D8;color:#8A6A00}.p4{background:#E7F7EE;color:#1E7A4A}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin:0 5px 5px 0;font:12px ui-monospace,Menlo,monospace;animation:cp .5s both;animation-delay:calc(var(--i)*.15s)}
+.brow{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{background:#F3F4F6;padding:7px 10px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#D1D5DB}
+.bar .ad{flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;color:var(--mut);margin-left:6px}
+.app{padding:10px}.chips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px}.chips span:first-child{background:var(--co);border-color:var(--co);color:#fff}
+.uc{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px;animation:fly .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.14s)}
+.uc.st{opacity:.55;border-style:dashed}
+.av{width:34px;height:34px;border-radius:8px;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.uc small{display:block;color:var(--mut);font-size:12px}
+.sk{height:46px;border-radius:10px;margin-bottom:7px;background:linear-gradient(90deg,#EEF0F3 25%,#E2E5EA 50%,#EEF0F3 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+.story{background:var(--card);border-left:1px solid var(--line);padding:16px;overflow:auto;min-width:0}
+@media(max-width:1150px){.story{border-left:0;border-top:1px solid var(--line)}}
+.cnt{display:inline-block;background:var(--co);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px;float:right}
+.story h2{margin:0 0 8px;font-size:22px;line-height:1.2}
+.story p{margin:0 0 10px;color:#374151}
+.nv{display:flex;gap:8px;margin:12px 0}
+.nv button{font:700 14px inherit;font-family:inherit;border-radius:8px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nv .nx{background:var(--co);border-color:var(--co);color:#fff;flex:1}.nv button:disabled{opacity:.4;cursor:default}
+.rs{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}.rs h4{margin:0 0 4px;font-size:12px;color:var(--mut)}
+pre{margin:0;background:#1F2937;color:#A7F3D0;border-radius:10px;padding:12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+button:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.ic:hover{background:var(--coS);color:var(--co)}
+.kids button:disabled{cursor:not-allowed;opacity:.55}
+.kids button:disabled:hover{background:none;color:#8B95A3}
+[data-theme=dark]{--bg:#12151a;--card:#1b1f26;--line:#2c323c;--ink:#E5E7EB;--mut:#9CA3AF;--coS:#3a2621;color-scheme:dark}
+[data-theme=dark] .canvas{background-image:radial-gradient(#2f3640 1px,transparent 1px)}
+[data-theme=dark] .story p{color:#D1D5DB}
+[data-theme=dark] .fold>button,[data-theme=dark] .fold>button:disabled{color:#F3F4F6}
+[data-theme=dark] .kids button{color:#9CA3AF}
+[data-theme=dark] .bar{background:#262b33}[data-theme=dark] .bar .ad{background:var(--card)}
+[data-theme=dark] td{border-bottom-color:#262b33}
+[data-theme=dark] .sk{background:linear-gradient(90deg,#262b33 25%,#343b46 50%,#262b33 75%);background-size:200% 100%}
+[data-theme=dark] .p1{background:#25294a;color:#aab4ff}[data-theme=dark] .p3{background:#3a3217;color:#f3d36b}[data-theme=dark] .p4{background:#16382a;color:#6fdc9f}
+[data-theme=dark] pre{background:#0b0e12}
+[data-theme=dark] .tb button{background:var(--card);color:var(--ink)}
+[data-theme=dark] .tb #play{background:var(--co);color:#fff}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.uc:hover .av{animation:bob .6s}
+@keyframes fly{from{opacity:0;transform:translateX(-300px) scale(.5)}}
+@keyframes cp{from{opacity:0;transform:translateX(-80px)}}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header>
+<img class="logo" src="data:image/jpeg;base64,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" alt="DBMS Quick Learner logo" width="40" height="40">
+<h1>DBMS Quick Learner</h1><div class="sp"></div>
+<button class="lang" id="lang" aria-label="Switch language between English and Telugu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.5-3 14.500 0 18"/></svg><span id="le" class="on">EN</span><span id="lt">Telugu</span></button>
+<a class="cr" href="https://instagram.com/bharadwaj__m_" target="_blank" rel="noopener noreferrer" aria-label="Designed by Bharadwaj on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="font-size:20px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg><b>Designed by Bharadwaj</b></a>
+<button class="ic" id="th" aria-label="Switch between light and dark mode"></button>
+</header>
+<div class="crumb"><button id="tg" aria-label="Toggle sidebar">☰</button><span><span id="cu">Unit I</span> › <b id="cb"></b></span></div>
+<div class="wrap">
+<aside id="sb" aria-label="Units"></aside>
+<main>
+<section class="canvas">
+<div class="tb"><button id="play">▶ Play</button><button id="rest">↺ Restart</button><span id="tn"></span></div>
+<div class="panels">
+<div class="c"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>DATABASE</h3><div id="db"></div></div>
+<div class="c"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>QUERY RESULT / DBMS ENGINE</h3><div id="en"></div></div>
+<div class="c"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>APP</h3><div class="brow"><div class="bar"><i></i><i></i><i></i><div class="ad" id="ad"></div></div><div class="app"><div class="chips"><span>All</span><span>Salary set</span><span>A–Z</span></div><div id="ui"></div></div></div></div>
+</div></section>
+<section class="story" aria-live="polite">
+<span class="cnt" id="cnt"></span><h2 id="ti"></h2><p id="pa"></p><p id="pb"></p>
+<div class="nv"><button id="bk">← Back</button><button class="nx" id="nx"></button></div>
+<div class="rs"><h4 id="rh"></h4><div id="rt"></div></div><pre id="lg"></pre>
+</section></main></div>
+<script>
+const E=[[101,'Arjun',5000],[102,'Ravi',3000],[104,'Kiran',null],[105,'Kalyan',null]];
+const E3=E.slice(0,2);
+// step: [title, para1, para2, dbRows, ui, pill, log, status, engine, shownRows]
+// ui: c=cards s=skeleton x=stale cards n=note(shownRows ignored; text in engine2) t=text tags
+const T=[
+{n:'Database vs File System',g:'t',s:[
+['Old way: many separate files','Before databases, every office kept its own files: emp.txt for HR, payroll.txt for salary. Arjun’s name is typed in both places.','The app has to open each file and join the data itself. Nothing is waiting for it yet.',E3,'s','waiting for rows...','open emp.txt\nopen payroll.txt   -- same names stored twice','Redundancy: HIGH','File manager'],
+['Copies drift apart','HR changes Arjun’s salary to 5000 in one file, but nobody updates the other file.','Now the app shows two different answers. This is data inconsistency.',E3,'x','cache miss / stale data!','payroll.txt: Arjun = 4000\nemp.txt:     Arjun = 5000','Inconsistent','File manager',[[101,'Arjun',4000],[102,'Ravi',3000]]],
+['DBMS: one shared table','A DBMS keeps one copy of the data in a table and controls who can change it.','Every app asks the DBMS, so every screen shows the same, correct rows.',E,'c','4 rows -> 4 cards','SQL> select * from emp;','Redundancy removed','DBMS']]},
+{n:'Database Users',g:'t',s:[
+['DBA creates the user','The Database Administrator connects as SYSTEM and creates new accounts.','Think of the DBA as the building manager who hands out keys.',E,'t','waiting for rows...','SQL> connect system\nSQL> create user mango identified by pass123;','User MANGO created','Security',null,['DBA: creates users']],
+['DBA grants privileges','GRANT decides what a user may do: create tables, insert, or only read.','The DBMS checks this list on every request.',E,'t','6 rows -> 6 cards','SQL> grant create table, insert, select\n  on emp to mango;','Privileges: set','Security',null,['Developer: create + insert','End user: select only']],
+['End user reads data','The end user never sees SQL. They tap a screen and the app runs a SELECT for them.','Rows travel back and turn into cards.',E,'c','4 rows -> 4 cards','SQL> select * from emp;','Read allowed','DBMS']]},
+{n:'Data Models',g:'t',s:[
+['Hierarchical model','Data sits in a tree: Company → Department → Employee. Each child has one parent.','Easy to read, hard to change.',E3,'t','waiting for rows...','Company\n └ Dept 10\n    ├ Arjun\n    └ Ravi','Model: tree','Navigator',null,['Tree: parent → child']],
+['Relational model','Oracle stores data as tables of rows and columns, linked by keys.','This is the model almost every modern app uses.',E,'c','4 rows -> 4 cards','create table emp(\n empno number(3),\n ename varchar2(20),\n salary number(5));','Model: tables','Relational engine'],
+['ER / object models','The ER model draws entities and links before any table exists. Object models store data together with behavior.','ER is a design step; relational is the storage step.',E3,'t','6 rows -> 6 cards','EMP --works_in--> DEPT','Model: design view','Designer',null,['ER: design first','Relational: tables']]]},
+{n:'Schema, Instance & Independence',g:'t',s:[
+['Schema = the blueprint','The schema is the table’s design: column names and datatypes. It rarely changes.','No rows are needed to describe it.',[],'t','waiting for rows...','emp(empno number(3),\n    ename varchar2(20),\n    salary number(5))','Schema defined','Catalog',null,['empno: NUMBER(3)','ename: VARCHAR2(20)','salary: NUMBER(5)']],
+['Instance = rows right now','The instance is the data stored at this moment. It changes with every insert, update or delete.','Same schema, different instance tomorrow.',E,'c','4 rows -> 4 cards','SQL> insert into emp values(101,\'Arjun\',5000);','Instance: 4 rows','DBMS'],
+['Data independence','Add a column with ALTER and the old screens keep working. The app only asked for the columns it needs.','The schema changed under the app without breaking it.',E,'c','4 rows -> 4 cards','SQL> alter table emp add edob date;\nSQL> select empno, ename from emp;','Independent','DBMS']]},
+{n:'Three-Tier Schema Architecture',g:'t',s:[
+['External level','Each user sees their own view: HR sees salary, a visitor sees only names.','Views hide what a person does not need.',E,'c','4 rows -> 4 cards','SQL> select empno, ename from emp;','External view','View mapper',null,null],
+['Conceptual level','One logical design for everyone: the emp table, its columns and keys.','The DBA owns this level.',E,'t','6 rows -> 6 cards','emp(empno, ename, salary)','Conceptual schema','Logical layer',null,['emp table','all columns, all rules']],
+['Internal level','Rows are written to blocks on disk. Only the DBMS cares how.','Move the file to a faster disk and the upper levels never notice.',E,'t','waiting for rows...','tablespace USERS\n block 17: rows 101-105','Internal storage','Storage engine',null,['Disk block 17','Index on empno']]]},
+{n:'Centralized vs Client-Server',g:'t',s:[
+['Centralized','One big computer holds the data and runs everything. Users connect with dumb terminals.','Simple, but one machine is a bottleneck.',E,'s','waiting for rows...','terminal → MAINFRAME (data + logic)','Load: 100% on server','Mainframe'],
+['Client-server','Your phone or laptop (client) runs the screen. A separate server runs the DBMS.','Only requests and results cross the network.',E,'c','4 rows -> 4 cards','client → SQL request → server\nclient ← 4 rows ← server','Work is shared','Server DBMS'],
+['Many clients, one server','Many clients ask at once. The server queues, locks and answers each one.','This is how every app you use works.',E,'x','cache miss / stale data!','client A: select * from emp\nclient B: update emp ... (waits for lock)','Concurrent users: 2','Lock manager',[[101,'Arjun',5000],[102,'Ravi',3000]]]]},
+{n:'ER Model Basics',g:'t',s:[
+['Entity','An entity is a real thing we store: an employee. Each employee becomes one row later.','Entity set = EMP. One entity = Arjun.',[],'t','waiting for rows...','ENTITY: EMP','Entity found','ER designer',null,['EMP (rectangle)']],
+['Attributes','Attributes describe the entity: empno, ename, salary. They become the columns.','The key attribute (empno) is unique per row.',[],'t','waiting for rows...','ATTRIBUTES: empno*, ename, salary','3 attributes','ER designer',null,['empno (key)','ename','salary']],
+['Relationship','A relationship links entities: an employee WORKS_IN a department.','Mapped to tables, each ER piece turns into real rows.',E,'c','4 rows -> 4 cards','EMP --works_in--> DEPT\ncreate table emp(...);','Mapped to tables','Mapper']]},
+{n:'Generalization, Specialization & Inheritance',g:'t',s:[
+['Specialization (top-down)','Start with EMP, then split into special types: MANAGER (has bonus) and CLERK (has desk no).','Each type adds its own attributes.',E,'t','waiting for rows...','EMP\n ├ MANAGER (bonus)\n └ CLERK (desk_no)','Split into 2 types','ER designer',null,['EMP','MANAGER + bonus','CLERK + desk_no']],
+['Generalization (bottom-up)','Go the other way: MANAGER and CLERK share empno, ename, salary, so lift them into EMP.','Less repeating.',E,'t','6 rows -> 6 cards','MANAGER(empno, ename, salary, bonus)\nCLERK(empno, ename, salary, desk_no)\n  → EMP(empno, ename, salary)','Merged into EMP','ER designer',null,['Common: empno, ename, salary']],
+['Inheritance','A MANAGER inherits every EMP attribute and adds its own.','Query MANAGER and you still get empno and ename.',E,'c','4 rows -> 4 cards','select empno, ename, bonus\n from manager;   -- empno inherited','Inherited 3 attrs','DBMS']]}
+];
+const P=[
+{n:'Program: CREATE TABLE',g:'p',s:[
+['Type the command','You type CREATE TABLE emp with three columns.','Nothing is stored yet. The DBMS only reads the text.',[],'n','waiting for rows...','SQL> create table emp(\n  empno number(3),\n  ename varchar2(20),\n  salary number(5));','Parsing...','Parser'],
+['Schema saved','Oracle checks the names and datatypes, then records them in its catalog.','Line 2 makes empno a 3-digit number. Line 3 allows up to 20 letters for ename.',[],'n','schema ready','Table created.','emp: 3 columns, 0 rows','Catalog']]},
+{n:'Program: INSERT (value & address)',g:'p',s:[
+['Value method','Each INSERT writes one row. The values go in the same order as the columns.','Text goes in quotes.',E3,'c','2 rows -> 2 cards','SQL> insert into emp values(101,\'Arjun\',5000);\nSQL> insert into emp values(102,\'Ravi\',3000);','2 rows created','Row writer'],
+['Address method (&)','With &empno the DBMS asks for each value, so you can reuse the command with a slash.','Type / to run the same insert again.',E,'c','4 rows -> 4 cards','SQL> insert into emp(empno,ename)\n  values(&empno,\'&ename\');\nEnter empno: 104\nEnter ename: Kiran\nSQL> /','4 rows now','Prompt + writer']]},
+{n:'Program: SELECT, WHERE, LIKE, ORDER BY',g:'p',s:[
+['SELECT *','* means every column. All rows come back.','Each row becomes a card.',E,'c','4 rows -> 4 cards','SQL> select * from emp;','4 rows selected','Reader'],
+['WHERE filters','WHERE keeps only rows where the test is true. empno>102 skips 101 and 102.','The skipped rows never leave the database.',E,'c','2 rows -> 2 cards','SQL> select * from emp where empno>102;','2 rows selected','Filter',[[104,'Kiran',null],[105,'Kalyan',null]]],
+['LIKE and ORDER BY','LIKE \'k%\' matches names that start with k. ORDER BY desc sorts high to low.','_ matches exactly one letter.',E,'c','2 rows -> 2 cards','SQL> select * from emp where ename like \'K%\'\n  order by empno desc;','2 rows selected','Filter + sorter',[[105,'Kalyan',null],[104,'Kiran',null]]]]},
+{n:'Program: UPDATE and DELETE',g:'p',s:[
+['UPDATE fills nulls','UPDATE changes values in rows that match WHERE.','Without WHERE, every row would change.',[[101,'Arjun',5000],[102,'Ravi',3000],[104,'Kiran',2000],[105,'Kalyan',null]],'c','stale rows refreshed','SQL> update emp set salary=2000\n  where empno=104;','1 row updated','Row writer'],
+['DELETE removes a row','DELETE with WHERE removes just that row.','DELETE with no WHERE would empty the table.',[[101,'Arjun',5000],[102,'Ravi',3000],[104,'Kiran',2000]],'c','3 rows -> 3 cards','SQL> delete from emp where empno=105;','1 row deleted','Row writer']]},
+{n:'Program: ALTER, TRUNCATE, DROP',g:'p',s:[
+['Add and modify','ALTER ADD gives every row a new empty column. MODIFY widens salary to 6 digits.','Old rows keep their data.',E,'c','schema changed','SQL> alter table emp add edob date;\nSQL> alter table emp modify salary number(6);','Table altered.','Schema editor'],
+['Rename and drop column','RENAME COLUMN changes a name. SET UNUSED hides a column, DROP UNUSED removes it.','Unused columns still take space until dropped.',E,'c','schema changed','SQL> alter table emp rename column salary to sal;\nSQL> alter table emp set unused column edob;\nSQL> alter table emp drop unused columns;','Table altered.','Schema editor'],
+['TRUNCATE vs DROP','TRUNCATE deletes all rows but keeps the table. DROP deletes the table too.','Neither can be rolled back.',[],'n','0 rows -> 0 cards','SQL> truncate table emp;\nSQL> drop table emp;','Table dropped.','Catalog']]},
+{n:'Program: COMMIT, ROLLBACK, SAVEPOINT',g:'p',s:[
+['Work waits in memory','Your changes are visible to you only until you COMMIT.','Others still see the old rows.',E,'x','cache miss / stale data!','SQL> insert into emp values(106,\'Sita\',4000);','Not saved yet','Transaction buffer',[[101,'Arjun',5000],[102,'Ravi',3000],[104,'Kiran',null],[105,'Kalyan',null],[106,'Sita',4000]]],
+['SAVEPOINT + ROLLBACK','SAVEPOINT marks a spot. ROLLBACK TO that name undoes only what came after.','Plain ROLLBACK undoes everything since the last commit.',E,'c','4 rows -> 4 cards','SQL> savepoint a;\nSQL> delete from emp;\nSQL> rollback to a;','Delete undone','Undo log'],
+['COMMIT saves','COMMIT makes the work permanent and visible to everyone.','After this, rollback cannot undo it.',E,'c','4 rows -> 4 cards','SQL> commit;','Commit complete.','Log writer']]},
+{n:'Program: DCL (user, GRANT)',g:'p',s:[
+['Create the user','Connect as SYSTEM, then create the MANGO account.','A new user can log in but can do nothing yet.',E,'t','waiting for rows...','SQL> show user;\nSQL> connect system\nSQL> create user mango identified by pass123;','User created.','Security',null,['MANGO: no privileges']],
+['GRANT privileges','GRANT hands out rights. WITH GRANT OPTION lets MANGO pass them on.','REVOKE takes them back.',E,'c','4 rows -> 4 cards','SQL> grant select on emp to mango\n  with grant option;','Grant succeeded.','Security']]}
+];
+const TR=[
+["Mundu rendu files undevi: emp.txt, payroll.txt. Arjun peru rendu chotla type chesaru.|App ee rendu files open chesi data ni kalapali. Inka rows raaledu.","HR Arjun salary 5000 ki marchindi, kani inko file lo 4000 ne undi.|Ippudu app ki rendu answers vastayi. Dinne data inconsistency antaru.","DBMS lo data okka table lo okkasari matrame untundi, access control kuda untundi.|Prathi app DBMS ni adugutundi, kabatti anni screens lo same correct rows kanipistayi."],
+["DBA SYSTEM ga connect ayyi kotha user accounts create chestadu.|DBA ante building manager laga, andariki keys istadu.","GRANT tho user em cheyocho decide chestam: table create, insert leda select matrame.|DBMS prathi request ki ee list check chestundi.","End user ki SQL kanipinchadu. Screen tap chesthe app SELECT run chestundi.|Rows return ayyi cards laga maaripothayi."],
+["Hierarchical model lo data tree laga untundi: Company, Department, Employee.|Chadavadam easy, kani marchadam kastam.","Relational model lo data rows, columns unna tables lo untundi.|Ippati anni apps ee model ne vadatayi.","ER model table kanna mundu entities ni draw chesi plan chestundi.|ER design step, relational storage step."],
+["Schema ante table blueprint: column names, datatypes. Idi chala takkuva marutundi.|Deeniki rows avasaram ledu.","Instance ante ee kshanam undhe rows. Insert, update, delete tho idi maruthundi.|Schema same, instance repu veru.","ALTER tho kotha column add chesina, pata screens pani chestayi.|App ki kavalsina columns ne adigindi, kabatti em break avvadu."],
+["Prathi user ki thana view untundi: HR ki salary, visitor ki peru matrame.|Views avasaram leni data ni daachestayi.","Andariki okate logical design: emp table, columns, keys.|Ee level DBA chethilo untundi.","Rows disk blocks lo save avtayi. Ide DBMS ki matrame teliyali.|File ni vere disk ki marchina, paina levels ki teliyadu."],
+["Oka pedda computer lo data, logic anni untayi. Users terminals tho connect avtaru.|Simple, kani aa okka machine bottleneck avtundi.","Mee phone (client) screen chupistundi, server lo DBMS run avtundi.|Network lo requests, results matrame veltayi.","Chala clients okesari adugutaru. Server queue, lock chesi prathi daaniki answer istundi.|Mee apps anni ila pani chestayi."],
+["Entity ante manam store chese asalu vishayam: employee. Prathi employee oka row avtadu.|Entity set = EMP, oka entity = Arjun.","Attributes entity ni describe chestayi: empno, ename, salary. Avi columns avtayi.|Key attribute (empno) prathi row ki unique.","Relationship entities ni kalapudi: employee DEPT lo WORKS_IN.|Tables ga map chesthe ER bhaagalu rows avtayi."],
+["EMP nundi modalupetti MANAGER (bonus), CLERK (desk no) ani special types ga viduthamu.|Prathi type thana attributes add chestundi.","Ulta velthe: MANAGER, CLERK lo common attributes ni EMP loki techestham.|Repetition takkuva.","MANAGER, EMP attributes anni inherit chesukuntadu, tana vi add chestadu.|MANAGER query chesthe empno, ename kuda vastayi."],
+["Meeru emp table kosam CREATE TABLE type chestaru, moodu columns tho.|Inka em store avvaledu, DBMS text matrame chaduvutundi.","Oracle names, datatypes check chesi catalog lo save chestundi.|empno 3 digits number, ename 20 letters varaku."],
+["Prathi INSERT oka row rastundi. Values columns order lo ravali.|Text ni quotes lo pettali.","&empno tho DBMS prathi value adugutundi, / tho same command malli run chestam.|Anduke lot of rows ki easy."],
+["* ante anni columns. Anni rows vastayi.|Prathi row oka card avtundi.","WHERE test true unna rows ne testundi. empno>102 ante 101, 102 skip.|Skip ayina rows database lo ne untayi.","LIKE 'K%' ante K tho modalaye names. ORDER BY desc ante pedda nundi chinna.|_ ante exactly okka letter."],
+["UPDATE WHERE match ayye rows lo values marchutundi.|WHERE lekapothe anni rows marutayi.","WHERE tho DELETE aa okka row ne teestundi.|WHERE lekapothe table motham khali avtundi."],
+["ALTER ADD prathi row ki kotha khali column istundi. MODIFY salary ni 6 digits chestundi.|Pata rows data alage untundi.","RENAME COLUMN peru marchutundi. SET UNUSED column daachestundi, DROP UNUSED teestundi.|Drop chese varaku space tisukuntundi.","TRUNCATE rows anni teestundi, table untundi. DROP table kuda teestundi.|Rendu rollback avvav."],
+["Mee marpulu COMMIT chese varaku meeku matrame kanipistayi.|Itarulaki pata rows ne kanipistayi.","SAVEPOINT oka place mark chestundi. ROLLBACK TO daani tarvata vi matrame undo chestundi.|Simple ROLLBACK last commit nundi anni undo chestundi.","COMMIT pani ni permanent chesi andariki kanipinchestundi.|Idi tarvata rollback cheyalem."],
+["SYSTEM ga connect ayyi MANGO account create cheyali.|Kotha user login avvachu, kani em cheyaledu.","GRANT hakkulu istundi. WITH GRANT OPTION tho MANGO itarulaki ivvachu.|REVOKE tho venakki teesukovachu."]];
+
+const U2=[
+{n:'Relational Model Terms',u:'Unit II',g:'t',s:[
+['Table = relation','A relation is just a table. Each column is an attribute. Each row is a tuple.','Our emp relation has 3 attributes and 4 tuples.',E,'c','4 rows -> 4 cards','emp(empno, ename, salary)','Relation: emp','Relational engine'],
+['Domain = allowed values','The domain says which values a column may hold. salary is a number of up to 5 digits.','A name like "abc" in salary is rejected.',E,'t','domain check','salary number(5)  -- 0 to 99999','Domain: salary','Type checker',null,['empno: number(3)','ename: text, max 20','salary: number(5)']],
+['Degree and cardinality','Degree is the number of columns. Cardinality is the number of rows.','Here degree = 3 and cardinality = 4.',E,'c','degree 3 · rows 4','select count(*) from emp;','Rows counted: 4','Counter']]},
+{n:'Null Values & Constraints',u:'Unit II',g:'t',s:[
+['Null means unknown','Kiran has no salary yet. Null is not zero. It means "no value".','Cards show "salary pending".',E,'c','4 rows -> 4 cards','select * from emp where salary is null;','Nulls: 2','Null checker',[[104,'Kiran',null],[105,'Kalyan',null]]],
+['Key constraint blocks duplicates','empno is the primary key, so no two rows can share it.','A second row with empno 101 is rejected.',E,'x','rejected!','insert into emp values(101,\'Sam\',900);\nORA-00001: unique constraint violated','Insert rejected','Constraint checker'],
+['Foreign key links tables','deptno in emp points to dept. You cannot use a department that does not exist.','This keeps both tables correct.',E,'t','link checked','constraint fk foreign key(deptno)\n  references dept(deptno)','Link valid','Constraint checker',null,['emp.deptno → dept.deptno']]]},
+{n:'Relational Algebra',u:'Unit II',g:'t',s:[
+['Select (σ) filters rows','Select keeps only the rows that pass a test.','Salary above 3000 keeps Arjun only.',E,'c','1 row -> 1 card','select * from emp where salary>3000;','σ salary>3000','Filter',[[101,'Arjun',5000]]],
+['Project (π) picks columns','Project keeps only the columns you ask for.','Names and salaries, nothing else.',E,'t','2 columns','select ename, salary from emp;','π ename, salary','Column picker',null,['ename','salary']],
+['Join (⨝) combines tables','Join matches rows of two tables on a common column.','Each employee row gets its department name.',E3,'t','2 rows joined','select ename, dname\n from emp e join dept d\n on(e.deptno=d.deptno);','emp ⨝ dept','Join engine',null,['Arjun · Sales','Ravi · Sales']]]}
+];
+const L2=[
+{n:'Constraints',u:'Lab Programs',g:'p',s:[
+['NOT NULL','NOT NULL refuses empty values. It works at column level only.','Leaving semail empty raises an error.',E,'x','rejected!','SQL> create table student(\n sno number(2) not null,\n semail varchar2(30) not null);','Insert rejected','Constraint checker'],
+['CHECK','CHECK allows a row only when its condition is true.','smarks must be above 300.',E,'t','check smarks>300','SQL> create table student(\n smarks number(3)\n constraint ch check(smarks>300));','Check added','Constraint checker',null,['smarks 350 ✔','smarks 120 ✘']],
+['UNIQUE and PRIMARY KEY','UNIQUE blocks duplicates but allows nulls. PRIMARY KEY blocks duplicates and nulls.','Think: primary key = unique + not null.',E,'t','keys ready','SQL> create table student(\n sno number(2) constraint pk primary key,\n semail varchar2(30) constraint un unique);','Keys added','Constraint checker',null,['sno: primary key','semail: unique']],
+['FOREIGN KEY','The child table points to the parent table’s primary key.','ON DELETE CASCADE removes child rows when the parent row is removed.',E,'t','parent ↔ child','SQL> create table emp_info(\n empno number(2) constraint pk primary key,\n deptno number(2) constraint fk\n  references dept(deptno) on delete cascade);','Foreign key added','Constraint checker',null,['dept = parent','emp_info = child']]]},
+{n:'Joins',u:'Lab Programs',g:'p',s:[
+['Equi join','Equi join matches rows when the two columns are equal.','Only employees with a department appear.',E3,'t','2 rows joined','SQL> select ename, dname\n from emp e join dept d\n on(e.deptno=d.deptno);','2 rows selected','Join engine',null,['Arjun · Sales','Ravi · Sales']],
+['Left outer join','Left outer join keeps every employee, even without a matching department.','Missing department shows as null.',E,'t','4 rows kept','SQL> select ename, dname\n from emp e left outer join dept d\n on(e.deptno=d.deptno);','4 rows selected','Join engine',null,['Arjun · Sales','Ravi · Sales','Kiran · null','Kalyan · null']],
+['Cross join','Cross join pairs every employee with every department.','2 departments × 4 employees = 8 rows.',E,'t','4 × 2 = 8 rows','SQL> select ename, dname\n from emp cross join dept;','8 rows selected','Join engine',null,['Arjun · Sales','Arjun · IT','Ravi · Sales','Ravi · IT','…']]]}
+];
+const LE=['🏗️','➕','🔍','✏️','🔧','💾','🔑'];
+T.forEach(t=>t.u='Unit I');
+P.forEach((t,i)=>{t.u='Lab Programs';t.n=LE[i]+' '+t.n.replace('Program: ','')});
+const TRm=Object.fromEntries([...T,...P].map((t,i)=>[t.n,TR[i]]));
+L2[0].n='🛡️ '+L2[0].n;L2[1].n='🔗 '+L2[1].n;
+const ALL=[...T,...U2,...P,...L2];
+const LK={ 'Unit II: Relational Model & Basic SQL':['Relational Calculus','Basic SQL schema & data types','DML: insert, delete, update'],
+'Unit III: SQL & NoSQL':['SELECT with WHERE','Functions','Grouping & ordering','Subqueries','Views','NoSQL, columnar, sharding'],
+'Unit IV: Schema Refinement & Normalization':['Functional dependency','1NF, 2NF, 3NF','BCNF, 4NF, 5NF','Lossless decomposition'],
+'Unit V: Transactions & Indexing':['ACID properties','Locks & deadlocks','Recovery','B+ trees & hash indexing']};
+const LABLOCK=['Set Operators','Subqueries','Views','Synonym & Sequence','Functions','Group Functions','Multiple Inserts','ADT, MERGE','VARRAYS & Nested Tables','PL/SQL Blocks','Control Structures','Procedures & Functions','Cursors','Bulk Collect & Dynamic SQL'];
+let ti=0,si=0,tm=null,lang='en';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ch='<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
+const lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+function side(){
+const b=i=>`<button data-i="${i}" aria-current="${i===ti}">${ALL[i].n}</button>`;
+const lk=a=>a.map(n=>`<button disabled>🔒 ${esc(n)}</button>`).join('');
+const idx=u=>ALL.map((t,i)=>t.u===u?i:-1).filter(i=>i>=0);
+const f=(name,inner,open)=>`<div class="fold${open?' open':''}"><button class="fh">${ch}${name}</button><div class="kids">${inner}</div></div>`;
+let h=f('Unit I: Introduction &amp; ER Model',idx('Unit I').map(b).join(''),true);
+h+=f('Unit II: Relational Model &amp; Basic SQL',idx('Unit II').map(b).join('')+lk(LK['Unit II: Relational Model & Basic SQL']),false);
+['Unit III: SQL & NoSQL','Unit IV: Schema Refinement & Normalization','Unit V: Transactions & Indexing'].forEach(n=>h+=f(esc(n),lk(LK[n]),false));
+h+=f('🧪 Lab Programs',idx('Lab Programs').map(b).join('')+lk(LABLOCK),false);
+$('sb').innerHTML=h;
+$('sb').querySelectorAll('.fh').forEach(x=>x.onclick=()=>x.parentNode.classList.toggle('open'));
+$('sb').querySelectorAll('.kids button[data-i]').forEach(x=>x.onclick=()=>{ti=+x.dataset.i;si=0;stop();render();if(innerWidth<900)$('sb').classList.add('hide')})}
+function tbl(r,hot){return `<table><tr><th>empno</th><th>ename</th><th>salary</th></tr>${r.map(x=>`<tr${hot?' class="hot"':''}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]??'null'}</td></tr>`).join('')}</table>`}
+function render(){
+const t=ALL[ti],s=t.s[si],[ti_,a,b,db,ui,pill,log,st,eng,sh]=s;
+const rows=Array.isArray(sh)&&ui!=='t'?sh:db;
+let [pa,pb]=[a,b];if(lang==='te'&&TRm[t.n])[pa,pb]=TRm[t.n][si].split('|');
+$('db').innerHTML=db.length?tbl(db,false):'<p style="color:#6B7280;font-size:13px">No rows yet. Table is empty.</p>';
+const q=log.split('\n')[0];
+$('en').innerHTML=`<span class="pl p1">${esc(q)}</span><span class="pl ${pill.startsWith('cache')?'p3':'p2'}">${esc(pill)}</span><span class="pl p4">${esc(st)}</span><div style="margin:4px 0 8px;font-size:12px;color:#6B7280">${esc(eng)}</div>${ui==='c'||ui==='x'?rows.map((r,i)=>`<span class="chip" style="--i:${i}">${r[1]} → card</span>`).join(''):''}`;
+$('ad').textContent='college.app/'+(t.g==='t'?'students':'emp');
+let u='';
+if(ui==='s')u='<div class="sk"></div>'.repeat(3);
+else if(ui==='n')u='<div class="sk"></div><div class="sk"></div>';
+else if(ui==='t')u=(Array.isArray(sh)?sh:['—']).map((x,i)=>`<div class="uc" style="--i:${i}"><div class="av">${esc(x)[0]}</div><b>${esc(x)}</b></div>`).join('');
+else u=rows.map((r,i)=>`<div class="uc${ui==='x'?' st':''}" style="--i:${i}"><div class="av">${r[1][0]}</div><div><b>${r[1]}</b><small>#${r[0]} · ${r[2]==null?'salary pending':'₹'+r[2]}</small></div></div>`).join('');
+$('ui').innerHTML=u;
+$('cnt').textContent=`STEP ${si+1} / ${t.s.length}`;$('tn').textContent=t.n;$('cb').textContent=t.n;$('cu').textContent=t.u;
+$('ti').textContent=ti_;$('pa').textContent=pa;$('pb').textContent=pb;
+$('rh').textContent='Result set: '+st;
+$('rt').innerHTML=(ui==='c'||ui==='x')&&rows.length?tbl(rows,true):(ui==='t'&&Array.isArray(sh)?sh.map(x=>`<div style="font-size:13px">• ${esc(x)}</div>`).join(''):'<span style="font-size:13px;color:#6B7280">No rows returned yet.</span>');
+$('lg').textContent=log;
+$('bk').disabled=ti===0&&si===0;
+const last=si===t.s.length-1,nt=ALL[ti+1];
+$('nx').textContent=last?(nt?`Next: ${nt.n} →`:'Done'):`Next: ${t.s[si+1][0]} →`;
+$('sb').querySelectorAll('.kids button[data-i]').forEach(x=>x.setAttribute('aria-current',+x.dataset.i===ti))}
+function go(d){si+=d;if(si>=ALL[ti].s.length){if(ti<ALL.length-1){ti++;si=0}else{si--;stop()}}else if(si<0){if(ti>0){ti--;si=ALL[ti].s.length-1}else si=0}render()}
+function stop(){clearInterval(tm);tm=null;$('play').textContent='▶ Play'}
+function play(){stop();$('play').textContent='⏸ Pause';tm=setInterval(()=>{if(ti===ALL.length-1&&si===ALL[ti].s.length-1)stop();else go(1)},4500)}
+$('play').onclick=()=>tm?stop():play();$('rest').onclick=()=>{stop();si=0;render()};
+$('nx').onclick=()=>{stop();go(1)};$('bk').onclick=()=>{stop();go(-1)};
+$('tg').onclick=()=>$('sb').classList.toggle('hide');
+$('lang').onclick=()=>{lang=lang==='en'?'te':'en';$('le').className=lang==='en'?'on':'';$('lt').className=lang==='te'?'on':'';render()};
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.800A9 9 0 1111.200 3a7 7 0 009.800 9.800z"/></svg>',SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>';
+let dk=matchMedia('(prefers-color-scheme:dark)').matches&&false;
+function theme(){document.documentElement.dataset.theme=dk?'dark':'light';$('th').innerHTML=dk?SUN:MOON}
+$('th').onclick=()=>{dk=!dk;theme()};theme();
+if(innerWidth<900)$('sb').classList.add('hide');
+side();render();
+</script></body></html>
